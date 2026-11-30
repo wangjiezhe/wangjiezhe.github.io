@@ -46,7 +46,7 @@
       <guid>https://wangjiezhe.github.io/posts/2026-11-30-Cross-Compile-Rust-std/</guid>
       <pubDate>Mon, 30 Nov 2026 03:58:16 GMT</pubDate>
       
-      <description>解决`sys-devel/rust-std`编译之后不安装任何实际内容的问题。</description>
+      <description>解决sys-devel/rust-std编译之后不安装任何实际内容的问题。</description>
       
       
       
@@ -234,9 +234,9 @@
       
       <category domain="https://wangjiezhe.github.io/tags/vLLM/">vLLM</category>
       
-      <category domain="https://wangjiezhe.github.io/tags/LLM/">LLM</category>
-      
       <category domain="https://wangjiezhe.github.io/tags/GGUF/">GGUF</category>
+      
+      <category domain="https://wangjiezhe.github.io/tags/LLM/">LLM</category>
       
       <category domain="https://wangjiezhe.github.io/tags/Index/">Index</category>
       
@@ -569,11 +569,11 @@
       
       <category domain="https://wangjiezhe.github.io/tags/RTX4060/">RTX4060</category>
       
-      <category domain="https://wangjiezhe.github.io/tags/LLM/">LLM</category>
-      
       <category domain="https://wangjiezhe.github.io/tags/Llama/">Llama</category>
       
       <category domain="https://wangjiezhe.github.io/tags/GGUF/">GGUF</category>
+      
+      <category domain="https://wangjiezhe.github.io/tags/LLM/">LLM</category>
       
       <category domain="https://wangjiezhe.github.io/tags/Gemma4/">Gemma4</category>
       
