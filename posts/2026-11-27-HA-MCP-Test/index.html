@@ -29,7 +29,7 @@
 <meta property="og:description" content="尝试通过HA-MCP将Home Assistant接入大模型">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-27T11:10:53.000Z">
-<meta property="article:modified_time" content="2026-11-27T11:10:53.000Z">
+<meta property="article:modified_time" content="2026-12-01T06:21:51.000Z">
 <meta property="article:author" content="西风冷香">
 <meta property="article:tag" content="Bonsai">
 <meta property="article:tag" content="Gemma4">
@@ -195,7 +195,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Bonsai-2-9B-Q2"><span class="nav-text">1. Bonsai 2 9B Q2</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-Gemma4-26B-A3B-Q4"><span class="nav-text">2. Gemma4 26B-A3B Q4</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-Qwen3-5-4B-Q4"><span class="nav-text">3. Qwen3.5 4B Q4</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-Qwen3-5-9B-Q4"><span class="nav-text">4. Qwen3.5 9B Q4</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E6%80%BB%E7%BB%93"><span class="nav-text">5. 总结</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Bonsai-2-9B-Q2"><span class="nav-text">1. Bonsai 2 9B Q2</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-Gemma4-26B-A3B-Q4"><span class="nav-text">2. Gemma4 26B-A3B Q4</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-Qwen3-5-4B-Q4"><span class="nav-text">3. Qwen3.5 4B Q4</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-Qwen3-5-9B-Q4"><span class="nav-text">4. Qwen3.5 9B Q4</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E6%80%BB%E7%BB%93"><span class="nav-text">5. 总结</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-Agents-A1-4B-Q4"><span class="nav-text">6. Agents-A1 4B Q4</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -347,6 +347,13 @@
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-01 14:21:51" itemprop="dateModified" datetime="2026-12-01T14:21:51+08:00">2026-12-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
         <i class="far fa-folder"></i>
       </span>
       <span class="post-meta-item-text">分类于</span>
@@ -369,7 +376,7 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>1.4k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -558,6 +565,54 @@
 <p>网上也有<a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/acon96/home-llm">小模型</a>成功的例子，不过需要专门的微调，门槛就更高了。</p>
 <p>如果要接API的话，以成功的Gemma4为例，三个问题的输入超过了1.5M tokens，最终的上下文长度超过了100K，这个花费有点美丽了。。。</p>
 <p>结论：除非有大显存的显卡，或者有用不完的token plan，否则还是不用尝试了。</p>
+<h2 id="6-Agents-A1-4B-Q4"><a class="header-anchor" href="#6-Agents-A1-4B-Q4"></a>6. Agents-A1 4B Q4</h2>
+<p>更新：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">问题</th>
+<th style="text-align:center">结果</th>
+<th style="text-align:center">输入 (tokens)</th>
+<th style="text-align:center">输出 (tokens)</th>
+<th style="text-align:center">耗时 (s)</th>
+<th style="text-align:center">速度 (tokens/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">问题1</td>
+<td style="text-align:center">成功</td>
+<td style="text-align:center">109519</td>
+<td style="text-align:center">1280</td>
+<td style="text-align:center">84</td>
+<td style="text-align:center">25.3</td>
+</tr>
+<tr>
+<td style="text-align:center">问题2</td>
+<td style="text-align:center">成功</td>
+<td style="text-align:center">206107</td>
+<td style="text-align:center">1278</td>
+<td style="text-align:center">89</td>
+<td style="text-align:center">21.9</td>
+</tr>
+<tr>
+<td style="text-align:center">问题3</td>
+<td style="text-align:center">成功</td>
+<td style="text-align:center">642352</td>
+<td style="text-align:center">2832</td>
+<td style="text-align:center">156</td>
+<td style="text-align:center">20.5</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>这个速度有问题，后来发现此时电脑是在安静模式下运行的。</p>
+</blockquote>
+<p>看督工的视频发现了书生大模型，进而又发现了这个Agents-A1这个小模型，而且它有4B和35B（MoE）两个版本。</p>
+<p>试了一下4B的模型，结果居然都成功了！</p>
+<div class="note info"><p>另外，在第二个问题中，它把电动晾衣架的状态也包含了进来。之前成功的Gemma4也出现了同样的情况。</p>
+<p>查了一下，原来它们在HA中都被识别为了cover实体。</p>
+</div>
 
     </div>
 
