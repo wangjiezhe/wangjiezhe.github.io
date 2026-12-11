@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-round.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-round.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-round.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=PingFang+SC:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Han+Sans+SC:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Han+Sans+CN:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Noto+Sans+SC:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=WenQuanYi+Micro+Hei:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Microsoft+YaHei:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wangjiezhe.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"atom-one-light","dark":"atom-one-dark-reasonable"},"prism":{"light":"prism","dark":"prism-okaidia"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":"disqusjs","storage":true,"lazyload":true,"nav":{"disqusjs":{"text":"Disqus","order":1},"giscus":{"text":"GitHub","order":2},"discussbot":{"text":"Telegram","order":3}},"activeClass":"disqusjs"},"stickytabs":false,"motion":{"enable":false,"async":true,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"style":"flat"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="对比 Hy-MT2 和 Hy-MT3 模型。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="本地部署 Hy-MT3 翻译模型">
+<meta property="og:url" content="https://wangjiezhe.github.io/posts/2026-12-08-Depoly-Hy-MT3-Locally/index.html">
+<meta property="og:site_name" content="如鱼饮水">
+<meta property="og:description" content="对比 Hy-MT2 和 Hy-MT3 模型。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-08T10:38:46.000Z">
+<meta property="article:modified_time" content="2026-12-08T10:38:46.000Z">
+<meta property="article:author" content="西风冷香">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="GGUF">
+<meta property="article:tag" content="Hy-MT3">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Llama">
+<meta property="article:tag" content="RTX4060">
+<meta property="article:tag" content="vLLM">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wangjiezhe.github.io/posts/2026-12-08-Depoly-Hy-MT3-Locally/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wangjiezhe.github.io/posts/2026-12-08-Depoly-Hy-MT3-Locally/","path":"/posts/2026-12-08-Depoly-Hy-MT3-Locally/","title":"本地部署 Hy-MT3 翻译模型"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>本地部署 Hy-MT3 翻译模型 | 如鱼饮水</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-48537410-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-48537410-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+  <script src="/js/third-party/analytics/baidu-analytics.js" defer></script>
+  <script async src="https://hm.baidu.com/hm.js?a51d31f349bffa6e3757f7d6fca0c47f"></script>
+
+
+  <script data-pjax defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{&quot;token&quot;: &quot;4b43b380fa4e4d43a125ac710c29fb84&quot;}'></script>
+
+
+
+
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdn.jsdelivr.net/npm/pdfobject@2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdn.jsdelivr.net/npm/mermaid@11.10.1/dist/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+  <script data-pjax async src="//bsz.wangjiezhe.com/js"></script>
+
+  <script class="next-config" data-name="firestore" type="application/json">{"collection":"articles","projectId":"visitors-of-blog"}</script>
+  <script src="/js/third-party/statistics/firestore.js" defer></script>
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha256-GAwtd9Q019pR1mJcUKlk1P1v29ubyHlqCgFsMMSZMfs=" crossorigin="anonymous">
+  <script class="next-config" data-name="katex" type="application/json">{"copy_tex_js":{"url":"https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/copy-tex.min.js","integrity":"sha256-xXHEm1IMuOkEAoczgoayF4Pjm0dmYLi1bZ4cA37q6v8="}}</script>
+  <script src="/js/third-party/math/katex.js" defer></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/quicklink@3.0.2/dist/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":false,"archive":false,"delay":true,"timeout":3000,"priority":true,"url":"https://wangjiezhe.github.io/posts/2026-12-08-Depoly-Hy-MT3-Locally/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preconnect" href="https://cn-font.claude-code-best.win" crossorigin>
+
+<link rel="stylesheet" href="https://cn-font.claude-code-best.win/packages/lxgwwenkaibright/dist/LXGWBright-Regular/result.css">
+<link rel="stylesheet" href="https://cn-font.claude-code-best.win/packages/lxgwwenkaibright/dist/LXGWBright-SemiLight/result.css">
+<link rel="stylesheet" href="https://cn-font.claude-code-best.win/packages/lxgwwenkaibright/dist/LXGWBright-Medium/result.css">
+
+<link rel="stylesheet" href="https://cn-font.claude-code-best.win/packages/maple-mono-cn/dist/MapleMono-CN-Regular/result.css">
+<link rel="stylesheet" href="https://cn-font.claude-code-best.win/packages/maple-mono-cn/dist/MapleMono-CN-Light/result.css">
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="如鱼饮水" type="application/atom+xml">
+<link rel="alternate" href="/rss2.xml" title="如鱼饮水" type="application/rss+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">如鱼饮水</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">冷暖自知</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-links"><a href="/links/" rel="section"><i class="fa fa-link fa-fw"></i>友链</a></li><li class="menu-item menu-item-fcircle"><a href="/fcircle/" rel="section"><i class="fa fa-user-group fa-fw"></i>朋友圈</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-rocket fa-fw"></i>工具</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%89%8D%E8%A8%80"><span class="nav-text">1. 前言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-8B-7B%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B"><span class="nav-text">2. 1.8B&#x2F;7B量化模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E9%87%8D%E6%B5%8B"><span class="nav-text">3. 重测</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-1-8B%E9%9D%9E%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B%EF%BC%88vllm%EF%BC%89"><span class="nav-text">4. 1.8B非量化模型（vllm）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-30B-A3B%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B"><span class="nav-text">5. 30B-A3B量化模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E6%80%BB%E7%BB%93"><span class="nav-text">6. 总结</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="西风冷香"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">西风冷香</p>
+  <div class="site-description" itemprop="description">某不知名机构不知名数学老师</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">127</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">191</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/wangjiezhe" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;wangjiezhe" rel="noopener me external nofollow noreferrer" target="_blank"><i class="fab fa-github fa-fw"></i></a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:wangjiezhe@gmail.com" title="E-Mail → mailto:wangjiezhe@gmail.com" rel="noopener me external nofollow noreferrer" target="_blank"><i class="fa fa-envelope fa-fw"></i></a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/wangjiezhe" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;wangjiezhe" rel="noopener me external nofollow noreferrer" target="_blank"><i class="fab fa-twitter fa-fw"></i></a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://t.me/wangjiezhe" title="Telegram → https:&#x2F;&#x2F;t.me&#x2F;wangjiezhe" rel="noopener me external nofollow noreferrer" target="_blank"><i class="fab fa-telegram fa-fw"></i></a>
+      </span>
+  </div>
+<div id="time-now">
+  <canvas id="canvas" style="width:60%;">当前浏览器不支持canvas，请更换浏览器后再试</canvas>
+</div>
+<div id="site-days"></div>
+<script src="/js/sidebar-datetime.min.js" defer></script>
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2026-06-02-Depoly-Hy-MT2-Locally/" rel="bookmark">
+        <time class="popular-posts-time">2026-06-02</time>
+        <br>
+      本地部署 Hy-MT2 翻译模型
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2026-10-11-Try-Index-Translate/" rel="bookmark">
+        <time class="popular-posts-time">2026-10-11</time>
+        <br>
+      尝试使用Index翻译模型
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2014-03-22-NetworkManager-Hotspot-Setting/" rel="bookmark">
+        <time class="popular-posts-time">2014-03-22</time>
+        <br>
+      修改 NetworkManager wifi 热点的加密方式
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://wangjiezhe.github.io/posts/2026-12-08-Depoly-Hy-MT3-Locally/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="西风冷香">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="如鱼饮水">
+      <meta itemprop="description" content="某不知名机构不知名数学老师">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="本地部署 Hy-MT3 翻译模型 | 如鱼饮水">
+      <meta itemprop="description" content="对比 Hy-MT2 和 Hy-MT3 模型。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          本地部署 Hy-MT3 翻译模型
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-08 18:38:46" itemprop="dateCreated datePublished" datetime="2026-12-08T18:38:46+08:00">2026-12-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>8.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>21 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">对比 Hy-MT2 和 Hy-MT3 模型。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><div class="note primary"><p>TL;DR</p>
+<p>如果之前使用的是Hy-MT2-1.8B/7B，推荐升级到Hy-MT3-1.8B/7B。</p>
+<p>如果之前使用的是Hy-MT2-30B-A3B，不推荐升级。</p>
+<p>新版模型主要升级了两点：</p>
+<ul>
+<li>支持的语种更多（38 → 102）；</li>
+<li>误译/漏译/增译的比例都有所降低，指令遵循类错误减少。</li>
+</ul>
+<p>但是代价是翻译的质量有轻微的下降。</p>
+</div>
+<h2 id="1-前言"><a class="header-anchor" href="#1-前言"></a>1. 前言</h2>
+<p>之前测试过<a href="/posts/2026-06-02-Depoly-Hy-MT2-Locally/">Hy-MT2</a>和<a href="/posts/2026-10-11-Try-Index-Translate/">Index</a>两个翻译模型，用起来都还可以。</p>
+<p>它们都发布了3个不同大小的模型，但是10B以内的小模型，运行起来速度很快，实际结果却不太可用。翻译小说的时候，语句特别不流畅，而且经常有很明显的错误。</p>
+<p>还得是大的MoE模型，才算真正可用。不过我的电脑显存只有8G，因此必须采用混合推理才可以。</p>
+<p>Hy-MT2的MoE模型是30B-A3B，速度能到25 t/s；而Index的MoE模型则是35B-A3B，由于之前测试过它的Qwen基模，速度不太可用，就没有本地部署，直接用了官方的API脚本。</p>
+<p>由于官方的脚本可以并行，因此对于沉浸式翻译非常友好，而且不占用本地资源。但是翻译小说的时候，质量还是不如Hy-MT2-30B-A3B。</p>
+<div class="note success"><p>本文中涉及到Index模型的测试都是使用的官方的API。</p>
+</div>
+<p>我一直在找能提高本地模型速度的方法。新版的llama.cpp（v1.0.0之后），增加了新的MoE缓存的管理方式。之前无论是使用<code>--fit on</code>，还是指定<code>-ncmoe 34</code>，都是将一部分固定的MoE层放在GPU，另一部分固定的MoE层放在CPU。新增的方式则是可以动态调整。</p>
+<p>对于30B-A3B模型，使用<code>-c 16384 -cmoe --moe-cache-mib 4608 --moe-cache-cpu-share 0.8</code>的参数下，在输入达到65k的情况下，输出依然可以达到32~34 t/s。</p>
+<p>代价是Prefill阶段的速度变慢。不过本来Prefill的速度比Decode的速度就快了10倍以上，稍微慢一点其实对整体的影响要小得多。</p>
+<p>而在搜索的时候，偶然发现Hy-MT3模型居然已经发布了，于是赶忙来测试一下。</p>
+<p>之前我是用的是<code>llama-cpp-python</code>进行测试，缺点是无法并行处理，因此特别慢。这次改用<code>xllamacpp</code>，可以并行处理，就可以多进行几轮测试了。</p>
+<div class="note info"><p>悲催的是，我在第一遍完整运行测试之后，发现我实际上用的是Hy-MT2的模型路径。。。</p>
+</div>
+<h2 id="2-1-8B-7B量化模型"><a class="header-anchor" href="#2-1-8B-7B量化模型"></a>2. 1.8B/7B量化模型</h2>
+<p>既然已经测试了，正好重新分析一下Hy-MT2的测试结果：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT2-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">45.51</td>
+<td style="text-align:center">16.51</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:33</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">32.60</td>
+<td style="text-align:center">17.78</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:37</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">56.96</td>
+<td style="text-align:center">34.79</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:37</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">57.63</td>
+<td style="text-align:center">31.93</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:41</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">55.96</td>
+<td style="text-align:center">29.74</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:45</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">57.63</td>
+<td style="text-align:center">31.93</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:45</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">36.39</td>
+<td style="text-align:center">20.12</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:35</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">36.39</td>
+<td style="text-align:center">20.12</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:39</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">45.51</td>
+<td style="text-align:center">16.51</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:37</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">56.27</td>
+<td style="text-align:center">29.42</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:34</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">56.27</td>
+<td style="text-align:center">29.42</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:38</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">56.27</td>
+<td style="text-align:center">29.42</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:38</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">46.98</td>
+<td style="text-align:center">33.24</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">02:54</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">46.98</td>
+<td style="text-align:center">33.24</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">02:58</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">46.98</td>
+<td style="text-align:center">33.24</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:03</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">52.64</td>
+<td style="text-align:center">33.97</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:02</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">52.64</td>
+<td style="text-align:center">33.97</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:11</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">52.64</td>
+<td style="text-align:center">33.97</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:08</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">46.17</td>
+<td style="text-align:center">33.24</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">02:59</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">46.17</td>
+<td style="text-align:center">33.24</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:02</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">58.68</td>
+<td style="text-align:center">40.93</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:01</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">48.82</td>
+<td style="text-align:center">33.94</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">02:56</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">48.82</td>
+<td style="text-align:center">33.94</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:03</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">59.20</td>
+<td style="text-align:center">43.74</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:03</td>
+</tr>
+</tbody>
+</table>
+<p>可以看到，和之前的测试一样，分数飘忽不定。</p>
+<p>这次仔细研究了一下，发现主要问题出在提示词上。</p>
+<p>之前我是用的是官方示例中的提示词，都是有两句：</p>
+<ul>
+<li>英文：「Translate the following text into Chinese. Note that you should <strong>only output the translated result without any additional explanation</strong>:」</li>
+<li>中文：「将以下文本翻译为中文，注意<strong>只需要输出翻译后的结果，不要额外解释</strong>：」</li>
+</ul>
+<p>我发现多次出现只翻译了prompt的第二句、而没有翻译正文的情况。这个之前只在翻译长文本的时候注意到了这个现象，没想到这么短的句子也会出现这种情况。</p>
+<p>于是我把prompt的第二句都去掉，只保留关键的第一句，然后重新测试：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT2-1.8B:Q8_0</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">56.96</td>
+<td style="text-align:center">34.79</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:43</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">32.91</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:39</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">54.82</td>
+<td style="text-align:center">32.91</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:43</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">54.47</td>
+<td style="text-align:center">30.06</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:41</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT2-7B:Q4_K_M</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">56.68</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:03</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">50.65</td>
+<td style="text-align:center">35.11</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:03</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">56.68</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">03:10</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">56.68</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">03:04</td>
+</tr>
+</tbody>
+</table>
+<p>这次的分数就稳定多了。</p>
+<hr />
+<p>下面是Hy-MT3的测试。</p>
+<p>两句话prompt：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">33.27</td>
+<td style="text-align:center">18.99</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:36</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">33.27</td>
+<td style="text-align:center">18.99</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:40</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">32.64</td>
+<td style="text-align:center">19.50</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:42</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">17.70</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:40</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">17.70</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:41</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">33.44</td>
+<td style="text-align:center">15.73</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:42</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">39.28</td>
+<td style="text-align:center">21.00</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:38</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">39.28</td>
+<td style="text-align:center">21.00</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:41</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">35.95</td>
+<td style="text-align:center">17.41</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:41</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">38.50</td>
+<td style="text-align:center">18.88</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:33</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">42.37</td>
+<td style="text-align:center">21.23</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:39</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">41.11</td>
+<td style="text-align:center">21.74</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">01:43</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:16</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:23</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">42.79</td>
+<td style="text-align:center">25.99</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:16</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:12</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:20</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:19</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">42.79</td>
+<td style="text-align:center">26.71</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">03:36</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">42.79</td>
+<td style="text-align:center">26.71</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:41</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">40.28</td>
+<td style="text-align:center">25.45</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:18</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">41.86</td>
+<td style="text-align:center">26.42</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">03:11</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">41.86</td>
+<td style="text-align:center">26.42</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:36</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">42.79</td>
+<td style="text-align:center">25.99</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:32</td>
+</tr>
+</tbody>
+</table>
+<p>一句话的prompt：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">41.11</td>
+<td style="text-align:center">21.00</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:39</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">34.05</td>
+<td style="text-align:center">15.89</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">01:38</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">35.59</td>
+<td style="text-align:center">19.91</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:38</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">17.70</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">01:37</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:10</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:13</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">03:14</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">03:17</td>
+</tr>
+</tbody>
+</table>
+<p>这。。。分数怎么还不如Hy-MT2呢。。。</p>
+<hr />
+<p>但实际测试中，Hy-MT3-1.8B还是优于Hy-MT2-1.8B的。</p>
+<p>最典型的一点，就是对于长文本，Hy-MT3-1.8B是能够翻译的，虽然质量会下降，而Hy-MT2-1.8B经常就直接开始翻译prompt了。这种情况在输入超过2k的时候内多次出现。</p>
+<p>另外，Hy-MT2-1.8B多次出现类似把「闭源模型」翻译成「开源模型」这种完全翻译成相反含义的词汇的情况。</p>
+<p>至于文本质量，基本都算是不太可用。</p>
+<div class="note info"><p>不知道是不是我的错觉，Hy-MT3-1.8B（也包括7B）特别爱调整语序，这可能也是前面分数较低的一个的原因。</p>
+</div>
+<p>以IMO 2012 P1为例，Hy-MT2-1.8B、Hy-MT3-1.8B（也包括Index-2B、Index-9B）都无法正确翻译「excircle」（旁切圆）这个词。</p>
+<div class="note warning"><p>Hy-MT2-7B则是在翻译到第一个行内公式就意外终止了。</p>
+</div>
+<div class="note success"><p>Index-2B、Index-9B在翻译完之后居然还尝试去证明，但显然都是伪证。</p>
+</div>
+<p>又以IMO 2025 P2和IMO 2026 P2为例，Hy-MT2-1.8B无法翻译「circumcentre/circumcenter」和「orthocentre」这两个词，其它几个都能识别这两个词。</p>
+<div class="note success"><p>这次前一题Index-35B-A3B压根没翻译题目，直接就去搞伪证了。</p>
+<p>后一题又换成Index-2B和Index-9B翻译完了去搞伪证了。</p>
+</div>
+<div class="note primary"><p>后续又测试了多道数学题目，确认了Index系列模型在此时经常会出现不去翻译反而去解题（或者先翻译再解题）的情况。伪证还算好，有时直接就陷入了死循环。。。</p>
+<p>这也和我之前的观察──Index模型遵循指令的能力不如Hy-MT模型──一致。</p>
+</div>
+<div class="note warning"><p>不过这也帮我测出来，目前Index-2B的API的上下文长度是32k。</p>
+<p>不过Index-35B-A3B的上下文长度目前依然是24k。</p>
+</div>
+<p>对于7B级别，Hy-MT3-7B在输入超过2k的时候，漏翻的情况比Hy-MT2-7B要好很多，不过还是会出现。</p>
+<div class="note info"><p>由于要做对比测试，因此我的上下文都只开到了4k，并且都卸载了一半层到CPU上。再长的上下文就没有测试了。</p>
+</div>
+<p>但是依然只能算勉强可用，翻译的质量只有略微的提高。在翻译小说的时候，还是远不如Index-35B-A3B模型。</p>
+<p>另外，Hy-MT3-7B特别喜欢对专有名词（包括人名、公司名、地名等）进行音译，关键是很多翻译的都不对。其它几个模型基本都是保持原样。</p>
+<div class="note info"><p>在检查前面的测试结果的时候，同样也发现了这一点。</p>
+</div>
+<h2 id="3-重测"><a class="header-anchor" href="#3-重测"></a>3. 重测</h2>
+<p>由于在实际测试中，Hy-MT3的表现完全不像之前的得分那么拉胯，于是我决定重测一遍。</p>
+<p>首先为了控制变量，我还是先使用<code>llama-cpp-python</code>测一次，结果如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">19.13</td>
+<td style="text-align:center">14.87</td>
+<td style="text-align:center">user+en</td>
+<td style="text-align:center">08:18</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">19.13</td>
+<td style="text-align:center">14.87</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">08:44</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">19.08</td>
+<td style="text-align:center">13.48</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">08:34</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">17:38</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">17:14</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">17:18</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">9.22</td>
+<td style="text-align:center">4.90</td>
+<td style="text-align:center">system+en</td>
+<td style="text-align:center">04:04</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">9.22</td>
+<td style="text-align:center">4.90</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">04:33</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">8.95</td>
+<td style="text-align:center">4.76</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">04:28</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">16:25</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">16:39</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">17:08</td>
+</tr>
+</tbody>
+</table>
+<p>可以看到，Hy-MT3-7B的分数基本是稳定的，也变得正常了，但是Hy-MT3-1.8B的结果显然有问题，出现了和之前Hy-MT2模型同样的直接翻译prompt第二句话的问题。</p>
+<p>之前我的英文prompt两句话是放在两行里面的，我仅仅把它合并为一行之后重测：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">31.93</td>
+<td style="text-align:center">18.91</td>
+<td style="text-align:center">user+en</td>
+<td style="text-align:center">06:43</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">31.93</td>
+<td style="text-align:center">18.91</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">06:50</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">36.62</td>
+<td style="text-align:center">20.55</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">06:53</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">36.89</td>
+<td style="text-align:center">14.28</td>
+<td style="text-align:center">system+en</td>
+<td style="text-align:center">06:40</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">36.90</td>
+<td style="text-align:center">15.31</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">07:04</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">32.47</td>
+<td style="text-align:center">14.98</td>
+<td style="text-align:center"></td>
+<td style="text-align:center">07:09</td>
+</tr>
+</tbody>
+</table>
+<p>接下来只保留第一句话重测：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">42.37</td>
+<td style="text-align:center">21.23</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">07:41</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">37.44</td>
+<td style="text-align:center">19.40</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">08:15</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">37.44</td>
+<td style="text-align:center">19.40</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">08:27</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">17.70</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">08:16</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">17.70</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">08:32</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">36.90</td>
+<td style="text-align:center">17.51</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">07:46</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">42.37</td>
+<td style="text-align:center">21.23</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">08:19</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">36.62</td>
+<td style="text-align:center">20.55</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">07:31</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">33.36</td>
+<td style="text-align:center">18.79</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">07:34</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">16.24</td>
+<td style="text-align:center">system</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center">07:54</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">16.24</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">07:43</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B:Q8_0</td>
+<td style="text-align:center">q4_0</td>
+<td style="text-align:center">32.47</td>
+<td style="text-align:center">14.98</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">07:35</td>
+</tr>
+</tbody>
+</table>
+<p>可以看到：</p>
+<ul>
+<li>Hy-MT3-1.8B在使用system prompt的分数大多不如单独使用user prompt，这个Hy-MT2-1.8B的表现正好相反。</li>
+<li>简单的prompt反而更有利于Hy-MT3-1.8B。</li>
+<li>上面的测试居然真的观察到了K&amp;V缓存量化的相关性，之前基本都没有出现，要么是分数一致，要么是随机分布。</li>
+</ul>
+<p>对比之前使用<code>xllamacpp</code>的测试，Hy-MT3-7B也出现过53.88的分数：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">prompt</th>
+<th style="text-align:center">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT3-7B:Q4_K_M</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.17</td>
+<td style="text-align:center">user</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">03:16</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">23.11</td>
+<td style="text-align:center">17.50</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">03:23</td>
+</tr>
+</tbody>
+</table>
+<p>我也对比了这两个分数的实际翻译结果，翻译都完成了，没有出现1.8B那样只翻译prompt的情况。而且翻译的结果表面看起来并没有那么大的差距。</p>
+<p>但是不知道为什么，使用<code>xllamacpp</code>始终无法稳定地复现最好的结果。</p>
+<h2 id="4-1-8B非量化模型（vllm）"><a class="header-anchor" href="#4-1-8B非量化模型（vllm）"></a>4. 1.8B非量化模型（vllm）</h2>
+<p>运行vllm的命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">docker run --gpus all -it --<span class="built_in">rm</span> \</span><br><span class="line">  --ipc=host --<span class="built_in">ulimit</span> memlock=-1 --<span class="built_in">ulimit</span> stack=67108864 \</span><br><span class="line">  --name vllm \</span><br><span class="line">  -v ~/.cache/huggingface:/root/.cache/huggingface \</span><br><span class="line">  -e <span class="string">&quot;HF_ENDPOINT=<span class="variable">$HF_ENDPOINT</span>&quot;</span> \</span><br><span class="line">  -e VLLM_WSL2_ENABLE_PIN_MEMORY=1 \</span><br><span class="line">  -e TORCH_DIST_USE_NCCL2=0 \</span><br><span class="line">  -p 8128:8000 nvcr.nju.edu.cn/nvidia/vllm:26.11-py3 \</span><br><span class="line">  vllm serve tencent/Hy-MT3-1.8B \</span><br><span class="line">  --max-model-len 8192 --gpu-memory-utilization 0.67 \</span><br></pre></td></tr></table></figure>
+<div class="note primary"><p>这里<code>TORCH_DIST_USE_NCCL2=0</code>这个环境变量非常关键。</p>
+<p>vllm容器的26.10及以后的版本切换到了pytorch 2.15，默认有一部分显存被NCCL占用，只能检测到4.2G可用显存。</p>
+<p>26.10及以前的版本无法正常启动，提示模型不支持<code>torch.compile</code>，需要使用<code>--enforce-eager</code>才能正常启动，代价则是推理速度慢了很多。</p>
+</div>
+<div class="note success"><p>如果使用<code>--kv-cache-dtype fp8</code>，则需要把<code>gpu-memory-utilization</code>拉到<code>0.8</code>。</p>
+<p>开启kv缓存量化，结果所需的显存反而更高了？</p>
+</div>
+<p>测试结果如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">时间</th>
+<th style="text-align:center">PROMPT</th>
+<th style="text-align:center">top_p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">28.25</td>
+<td style="text-align:center">15.85</td>
+<td style="text-align:center">00:23</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">0.8</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">36.01</td>
+<td style="text-align:center">15.14</td>
+<td style="text-align:center">00:22</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">33.60</td>
+<td style="text-align:center">16.10</td>
+<td style="text-align:center">00:23</td>
+<td style="text-align:center">en(1)</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">41.69</td>
+<td style="text-align:center">19.07</td>
+<td style="text-align:center">00:23</td>
+<td style="text-align:center">zh(1)</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-1.8B</td>
+<td style="text-align:center">f16</td>
+<td style="text-align:center">25.54</td>
+<td style="text-align:center">13.79</td>
+<td style="text-align:center">00:34</td>
+<td style="text-align:center">en</td>
+<td style="text-align:center">0.6</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">33.60</td>
+<td style="text-align:center">15.40</td>
+<td style="text-align:center">00:26</td>
+<td style="text-align:center">zh</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">38.98</td>
+<td style="text-align:center">17.70</td>
+<td style="text-align:center">00:27</td>
+<td style="text-align:center">en(1)</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">25.54</td>
+<td style="text-align:center">13.79</td>
+<td style="text-align:center">00:27</td>
+<td style="text-align:center">zh(1)</td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table>
+<p>其中<code>(1)</code>代表只保留第一句prompt的版本。</p>
+<p>结果还是不如Hy-MT2-1.8B，好奇怪。。。</p>
+<h2 id="5-30B-A3B量化模型"><a class="header-anchor" href="#5-30B-A3B量化模型"></a>5. 30B-A3B量化模型</h2>
+<p>运行参数：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">llama<span class="literal">-server</span>.exe <span class="literal">-m</span> <span class="string">&quot;Hy-MT3-30B-A3B-Q4_K_M.gguf&quot;</span> <span class="literal">-c</span> <span class="number">16384</span> `</span><br><span class="line">  <span class="literal">-fit</span> off <span class="literal">-ngl</span> <span class="number">99</span> <span class="literal">-cmoe</span> <span class="literal">--moe-cache-mib</span> <span class="number">3776</span> <span class="literal">--moe-cache-cpu-share</span> <span class="number">0.9</span> `</span><br><span class="line">  <span class="literal">-ctk</span> q8_0 <span class="literal">-ctv</span> q8_0 <span class="literal">-fa</span> on <span class="literal">-lm</span> mlock <span class="literal">-kvo</span> <span class="literal">-kvu</span> <span class="literal">-np</span> <span class="number">8</span> `</span><br><span class="line">  <span class="literal">--temp</span> <span class="number">0.7</span> <span class="literal">--top-k</span> <span class="literal">-1</span> <span class="literal">--top-p</span> <span class="number">1.0</span> <span class="literal">--repeat-penalty</span> <span class="number">1.0</span></span><br></pre></td></tr></table></figure>
+<p>测试结果如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">模型</th>
+<th style="text-align:center">K&amp;V 缓存量化</th>
+<th style="text-align:center">BLEU</th>
+<th style="text-align:center">chrF++</th>
+<th style="text-align:center">时间</th>
+<th style="text-align:center">PROMPT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Hy-MT2-30B-A3B:Q4_K_M</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">51.85</td>
+<td style="text-align:center">36.62</td>
+<td style="text-align:center">14:36</td>
+<td style="text-align:center">en</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">54.81</td>
+<td style="text-align:center">36.71</td>
+<td style="text-align:center">15:09</td>
+<td style="text-align:center">zh</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">54.81</td>
+<td style="text-align:center">36.71</td>
+<td style="text-align:center">14:26</td>
+<td style="text-align:center">en(1)</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">54.81</td>
+<td style="text-align:center">36.71</td>
+<td style="text-align:center">14:38</td>
+<td style="text-align:center">zh(1)</td>
+</tr>
+<tr>
+<td style="text-align:center">Hy-MT3-30B-A3B:Q4_K_M</td>
+<td style="text-align:center">q8_0</td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.89</td>
+<td style="text-align:center">14:47</td>
+<td style="text-align:center">en</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.89</td>
+<td style="text-align:center">14:51</td>
+<td style="text-align:center">zh</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.89</td>
+<td style="text-align:center">14:37</td>
+<td style="text-align:center">en(1)</td>
+</tr>
+<tr>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">53.88</td>
+<td style="text-align:center">35.89</td>
+<td style="text-align:center">14:45</td>
+<td style="text-align:center">zh(1)</td>
+</tr>
+</tbody>
+</table>
+<p>两者差别不大。</p>
+<div class="note info"><p>不知道为什么，Hy-MT2-30B-A3B的分数也比之前要低。</p>
+</div>
+<p>实际测试中，当输入超过4k的时候，Hy-MT2-30B-A3B、Hy-MT3-30B-A3B、Index-35B-A3B都有漏翻的情况出现，而且漏翻的位置都不一样。</p>
+<p>不过Hy-MT2/3都没有出现拟声词循环的情况。</p>
+<div class="note success"><p>对比测试时，两个模型都是用<code>-c 16384 -cmoe --moe-cache-mib 768 --moe-cache-cpu 0.95</code>加载，这样两个模型并行的时候，一般各自都能达到20 t/s。即使是输入超过9k，速度也都还有14 t/s。</p>
+</div>
+<p>不知道为什么，Hy-MT3-30B-A3B经常出现中英夹杂的情况，就是在翻译中突然冒出着一个英文单词来，有时是生僻词，有时就是很常见的单词。Hy-MT2-30B-A3B几乎没有出现过这种情况。</p>
+<p>例如：</p>
+<ul>
+<li>原文: Everybody who takes a rejuvenation comes out no older than eleven to thirteen years old, usually around twelve.</li>
+<li>Hy-MT2-30B-A3B: 所有接受复壮的人最终年龄都不会超过十一至十三岁，通常维持在十二岁左右。</li>
+<li>Hy-MT3-30B-A3B: 每个接受返老还童的人出来时，年龄都不会超过十一到十三岁，通常 around 十二岁。</li>
+</ul>
+<p>又例如：</p>
+<ul>
+<li>原文: She new what she had done, how badly she had messed up her life, how she had destroyed the respect other's had for her, and that she had for herself.</li>
+<li>Hy-MT2-30B-A3B: 她深知自己犯了大错，彻底毁掉了别人对自己的尊重，也丢掉了自尊。</li>
+<li>Hy-MT3-30B-A3B: 她知道自己干了什么，知道自己把生活搞得多糟，知道自己 how 毁掉了别人对她的尊重，也毁掉了她对自己的尊重。</li>
+</ul>
+<div class="note info"><p>这都是在大段文本的翻译中出现的，单独翻译这句话没有问题。</p>
+</div>
+<p>另外，Hy-MT3-30B-A3B的机翻感比Hy-MT2-30B-A3B要强一些，这点和Index-35B-A3B类似。</p>
+<h2 id="6-总结"><a class="header-anchor" href="#6-总结"></a>6. 总结</h2>
+<p>看来官方仓库里面的宣传没有问题：</p>
+<blockquote class="blockquote-center">
+<p>Hy-MT3 是混元多语言翻译模型家族的第三代，涵盖 1.8B、7B 和 30B-A3B（MoE）三种体量，支持语种从 Hy-MT2 的 38 种扩充到 102 种。相比 Hy-MT2，Hy-MT3 的翻译更准确、更完整、更遵循用户约束：在真实场景数据上，误译样本比例降低 43%，漏译 / 增译比例降低 74%，指令遵循类错误减少 40%。</p>
+
+</blockquote>
+<p>就是没提翻译的质量。。。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者： </strong>西风冷香
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://wangjiezhe.github.io/posts/2026-12-08-Depoly-Hy-MT3-Locally/" title="本地部署 Hy-MT3 翻译模型">https://wangjiezhe.github.io/posts/2026-12-08-Depoly-Hy-MT3-Locally/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" rel="noopener external nofollow noreferrer" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>欢迎关注我的其它发布渠道</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <span class="social-link">
+            <span class="icon">
+              <i class="fab fa-weixin"></i>
+            </span>
+
+            <span class="label">WeChat</span>
+          </span>
+
+          <img class="social-item-img" src="/images/wechat_channel.jpg">
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/AI/" rel="tag"><i class="fa fa-tag"></i> AI</a>
+              <a href="/tags/RTX4060/" rel="tag"><i class="fa fa-tag"></i> RTX4060</a>
+              <a href="/tags/vLLM/" rel="tag"><i class="fa fa-tag"></i> vLLM</a>
+              <a href="/tags/LLM/" rel="tag"><i class="fa fa-tag"></i> LLM</a>
+              <a href="/tags/Llama/" rel="tag"><i class="fa fa-tag"></i> Llama</a>
+              <a href="/tags/GGUF/" rel="tag"><i class="fa fa-tag"></i> GGUF</a>
+              <a href="/tags/Hy-MT3/" rel="tag"><i class="fa fa-tag"></i> Hy-MT3</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/2026-11-30-Switch-CapsLock-and-Ctrl/" rel="prev" title="交换CapsLock和Ctrl键">
+                  <i class="fa fa-angle-left"></i> 交换CapsLock和Ctrl键
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqusjs">Disqus</a></li>
+            <li class="tab"><a href="#comment-giscus">GitHub</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqusjs" id="comment-disqusjs">
+              
+  <div class="comments disqusjs-container">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane giscus" id="comment-giscus">
+              
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener external nofollow noreferrer" target="_blank">冀ICP备2024063721号-1 </a>
+      <img src="/images/gongan.png" alt=""><a href="https://beian.mps.gov.cn/#/query/webSearch?code=13090202000716" rel="noopener external nofollow noreferrer" target="_blank">冀公网安备13090202000716号 </a>
+  </div>
+  <div class="copyright">
+    &copy; 2014 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">西风冷香</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">458k</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener external nofollow noreferrer" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener external nofollow noreferrer" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+<div class="blog-links">
+    <span class="post-meta-item moe">
+      <span>
+        <img src="/images/icp-moe.png" style="width:auto;height:16px;" alt="">
+      </span>
+      <span><a href="https://icp.gov.moe/?keyword=20248191" rel="noopener external nofollow noreferrer" target="_blank">萌ICP备20248191号</a>
+      </span>
+    </span>
+    <span class="post-meta-item travel-moe">
+      <span><a href="https://travel.moe/go.html?travel=on" rel="noopener external nofollow noreferrer" target="_blank"><img src="/images/travel-moe.png" style="width:auto;height:18px" title="异次元之旅-跃迁-我们一起去萌站成员的星球旅行吧！"> 异次元之旅🚀</a>
+      </span>
+    </span>
+    <span class="post-meta-item foreverblog"><a href="https://www.foreverblog.cn/blog/2092.html" rel="noopener external nofollow noreferrer" target="_blank"><img src="/images/foreverblog.png" style="width:auto;height:16px;" alt="Forever Blog"></a>
+    </span>
+    <span class="post-meta-item wormhole"><a href="https://www.foreverblog.cn/go.html" rel="noopener external nofollow noreferrer" target="_blank"><img src="/images/wormhole.gif" style="width:auto;height:24px;" alt="" title="穿梭虫洞-随机访问十年之约友链博客"></a>
+    </span>
+    <span class="post-meta-item travelling"><a href="https://www.travellings.cn/go.html" rel="noopener external nofollow noreferrer" target="_blank"><img src="/images/travelling.png" alt="开往-友链接力" height="18"></a>
+    </span>
+  
+</div>
+
+<script>
+function checkWebp(callback) {
+  var img = new Image();
+  img.onload = function () { callback((img.width > 0) && (img.height > 0)); };
+  img.onerror = function () { callback(false); };
+  img.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
+}
+function showImage(useWebp) {
+  var imgs = [].slice.call(document.querySelectorAll('img'));
+  imgs.forEach(function (e) {
+    if ((useWebp) && !e.classList.contains('nowebp')) {
+      var src = e.getAttribute('data-src')
+      if (src !== null) {
+        src = src.replace(/\.jpg$/, '.webp').replace(/\.jpeg$/, '.webp').replace(/\.png$/, '.webp').replace(/\.gif$/, '.webp');
+        e.setAttribute('data-src', src);
+      }
+      src = e.getAttribute('src')
+      if (src !== null) {
+        src = src.replace(/\.jpg$/, '.webp').replace(/\.jpeg$/, '.webp').replace(/\.png$/, '.webp').replace(/\.gif$/, '.webp');
+        e.setAttribute('src', src);
+      }
+    }
+  });
+}
+</script>
+<script data-pjax async>
+checkWebp(showImage);
+</script>
+
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"wangjiezhe/wangjiezhe.github.io","repo_id":"MDEwOlJlcG9zaXRvcnkxNTc4OTE0Ng==","category":"Announcements","category_id":"DIC_kwDOAPDsWs4Cdwtf","mapping":"og:title","strict":1,"reactions_enabled":1,"emit_metadata":1,"theme":"https://wangjiezhe.com/css/giscus.min.css","lang":"zh-CN","crossorigin":"anonymous","input_position":"top","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/disqusjs@3.2.2/dist/browser/styles/disqusjs.css">
+
+<script class="next-config" data-name="disqusjs" type="application/json">{"enable":true,"api":"https://disqusjs.wangjiezhe.com/","apikey":"ENTX2OPfWXIYJpFIZ1WVpYt4F0Ri0PLUELMOCbM8HHIX9C9BqEbkBZWmK7lqKj7F","shortname":"wangjiezhe","js":{"url":"//cdn.jsdelivr.net/npm/disqusjs@3.2.2/dist/browser/disqusjs.es2015.umd.min.js"}}</script>
+<script data-cfasync="false" src="/js/third-party/comments/disqusjs.js" defer></script>
+
+
+
+  <script async src="/js/cursor/fireworks.min.js" integrity="sha256-NVjeK0/Qni9W+mCWpzpw6IZTieyhLZJ5Kj4hdFjqSQc=" crossorigin="anonymous"></script>
+
+
+
+<!-- hexo injector body_end start -->
+  <script>
+    (function() {
+      function fixLazyImages() {
+        document.querySelectorAll('img[loading="lazy"][src]').forEach(function(img) {
+          var rawSrc = img.getAttribute('src');
+          // 只处理相对路径，绝对路径和完整 URL 无需修正
+          if (!rawSrc || /^(\/|https?:|\/\/)/.test(rawSrc)) return;
+
+          img.removeAttribute('src');
+          // 下一个微任务中重新设置，此时 document.baseURI 已更新
+          Promise.resolve().then(function() {
+            img.setAttribute('src', rawSrc);
+          });
+        });
+      }
+
+      // PJAX 导航完成后触发
+      document.addEventListener('pjax:complete', fixLazyImages);
+    })();
+  </script>
+<!-- hexo injector body_end end --><script src="https://cdn.jsdelivr.net/npm/@wangjiezhe/live2d-widget@^3.1.7/lib/L2Dwidget.min.js"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://cdn.jsdelivr.net/npm/live2d-widget-model-mikoto@1.0.0/assets/mikoto.model.json"},"display":{"position":"left"},"mobile":{"show":false},"log":false});</script></body>
+</html>

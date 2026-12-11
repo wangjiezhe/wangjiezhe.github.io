@@ -32,7 +32,7 @@
 <meta property="og:image" content="https://wangjiezhe.github.io/posts/2026-06-02-Depoly-Hy-MT2-Locally/LM_Studio_2UK7VeALHt.png">
 <meta property="og:image" content="https://wangjiezhe.github.io/posts/2026-06-02-Depoly-Hy-MT2-Locally/LM_Studio_q1HaBQNNtD.png">
 <meta property="article:published_time" content="2026-06-02T00:40:39.000Z">
-<meta property="article:modified_time" content="2026-09-13T08:56:36.000Z">
+<meta property="article:modified_time" content="2026-12-08T03:26:29.000Z">
 <meta property="article:author" content="西风冷香">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="GGUF">
@@ -216,7 +216,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">126</span>
+          <span class="site-state-item-count">127</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">190</span>
+        <span class="site-state-item-count">191</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -269,6 +269,13 @@
         <time class="popular-posts-time">2026-11-27</time>
         <br>
       HA接入大模型测试
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/posts/2026-12-08-Depoly-Hy-MT3-Locally/" rel="bookmark">
+        <time class="popular-posts-time">2026-12-08</time>
+        <br>
+      本地部署 Hy-MT3 翻译模型
       </a>
     </li>
     <li class="popular-posts-item">
@@ -335,7 +342,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-09-13 16:56:36" itemprop="dateModified" datetime="2026-09-13T16:56:36+08:00">2026-09-13</time>
+      <time title="修改时间：2026-12-08 11:26:29" itemprop="dateModified" datetime="2026-12-08T11:26:29+08:00">2026-12-08</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -361,7 +368,7 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>6.7k</span>
+      <span>7k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -422,11 +429,14 @@
 <p>由于这只是个别文字的差异，就导致评分没有拉开太大的差距，但是人看的时候差别特别明显。</p>
 <p>30B模型在遵循指令方面也比7B模型要强。我让它在翻译的时候保持直角引号不变，7B模型经常不遵守这个规则，30B模型则要好的多，虽然也不能完全遵守指令。</p>
 <p>另外，在加载<code>Hy-MT2-30B-A3B</code>模型的时候，可以不用<code>--fit on</code>参数，而是改用<code>-ngl 49 -ncmoe 33</code>，稍微快一点。</p>
-<p>对应的，在使用lmstudio的时候，要把「GPU卸载」拉到最右，把「Number of layers to force the experts into CPU」设为33，取消勾选「尝试mmap()」。</p>
+<p>对应的，在使用LM Studio的时候，要把「GPU卸载」拉到最右，把「Number of layers to force the experts into CPU」设为33，取消勾选「尝试mmap()」。</p>
 <p>实测把上下文长度拉到10k也是可以的，此时长文的速度会降到25 tokens/s。</p>
 <div class="note warning"><p>如果要把上下文长度拉到20k，则需要把「Number of layers to force the experts into CPU」设为34，此时短文的速度降为27 tokens/s，长文的速度降为23 tokens/s。</p>
-<p>但是当输入超过10k的时候，也出现了漏翻的情况。特别是有很多拟声词的时候，更容易出现漏翻和陷入循环的情况。</p>
-</div></div>
+<div class="note success"><p>使用最新的llama.cpp（v1.0.0之后），推荐直接将所有MoE层卸载到CPU（即<code>-cmoe</code>），然后使用新的<code>--moe-cache-mib</code>参数。</p>
+<p>根据<code>moe-cache-tune.py</code>的测试结果，我在上下文拉到16k的情况下，使用<code>--moe-cache-mib 4608 --moe-cache-cpu-share 0.8</code>的参数。实测在输入6.5k的情况下，速度还能超过30 tokens/s。</p>
+<p>对于LM Studio，直接将「Number of layers to force the experts into CPU」拉到最右，启用下方「llama.cpp Arguments Override」选项，依次添加<code>--moe-cache-mib 4608</code>和<code>--moe-cache-cpu-share 0.8</code>两行即可。</p>
+</div>
+<p>但是当输入超过10k的时候，也出现了漏翻的情况。特别是有很多拟声词的时候，还更容易出现陷入循环的情况。</p></div></div>
 <p>实际使用的时候，速度大概是30 tokens/s，而Hy-MT2-7B能够达到40 tokens/s，Hy-MT2-1.8B甚至能达到90 tokens/s。</p>
 <p>但是Hy-MT2-1.8B有一个缺点，就是处理短文本的时候问题还不大，但是一旦输入超过1k tokens，就会出现各种问题，包括但不限于：</p>
 <ul>
@@ -1049,7 +1059,7 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">449k</span>
+    <span title="站点总字数">458k</span>
   </span>
 </div>
 <div class="busuanzi-count">
