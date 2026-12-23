@@ -19,7 +19,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"wangjiezhe.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"atom-one-light","dark":"atom-one-dark-reasonable"},"prism":{"light":"prism","dark":"prism-okaidia"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":"disqusjs","storage":true,"lazyload":true,"nav":{"disqusjs":{"text":"Disqus","order":1},"giscus":{"text":"GitHub","order":2},"discussbot":{"text":"Telegram","order":3}},"activeClass":"disqusjs"},"stickytabs":false,"motion":{"enable":false,"async":true,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"style":"flat"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wangjiezhe.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"atom-one-light","dark":"atom-one-dark-reasonable"},"prism":{"light":"prism","dark":"prism-okaidia"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":600},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":"disqusjs","storage":true,"lazyload":true,"nav":{"disqusjs":{"text":"Disqus","order":1},"giscus":{"text":"GitHub","order":2},"discussbot":{"text":"Telegram","order":3}},"activeClass":"disqusjs"},"stickytabs":false,"motion":{"enable":false,"async":true,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"style":"flat"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="在RTX4060上部署Gemma4-26B-A4B模型（4bit QAT量化，MTP加速），输出速度达到30~40 tokens&#x2F;s。">
 <meta property="og:type" content="article">
@@ -42,7 +42,7 @@
 <meta property="article:author" content="西风冷香">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="GGUF">
-<meta property="article:tag" content="Gemma4">
+<meta property="article:tag" content="Gemma">
 <meta property="article:tag" content="LLM">
 <meta property="article:tag" content="Llama">
 <meta property="article:tag" content="RTX4060">
@@ -221,7 +221,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">128</span>
+          <span class="site-state-item-count">129</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">195</span>
+        <span class="site-state-item-count">196</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -522,6 +522,7 @@
 <p>我之前把日志发给DeepSeek，Flash模型无法修复该问题，甚至还认为是搜索路径缺少<code>/usr/include</code>。必须用Pro模型才能正确找到问题的原因。</p>
 <div class="note success"><p>最新的DeepSeek-V4.1-Flash能够正确识别这个问题的原因。</p>
 <p>最近很火的Bonsai-2-27B模型不行。</p>
+<p>Qwen4-35B-A3B也能够解决这个问题。</p>
 </div>
 <div class="note primary"><p>这也是我认为DeepSeek（包括其它国模）相交于第一梯队的Claude和GPT模型很大的问题：知识储备不足。</p>
 <p>另外一个实际使用时遇到的问题是搜索。因为DeepSeek无法搜索和访问Github，所以很多一手信息得不到，只能搜到一些二手信息。</p>
@@ -662,9 +663,9 @@
               <a href="/tags/AI/" rel="tag"><i class="fa fa-tag"></i> AI</a>
               <a href="/tags/RTX4060/" rel="tag"><i class="fa fa-tag"></i> RTX4060</a>
               <a href="/tags/LLM/" rel="tag"><i class="fa fa-tag"></i> LLM</a>
-              <a href="/tags/GGUF/" rel="tag"><i class="fa fa-tag"></i> GGUF</a>
-              <a href="/tags/Gemma4/" rel="tag"><i class="fa fa-tag"></i> Gemma4</a>
               <a href="/tags/Llama/" rel="tag"><i class="fa fa-tag"></i> Llama</a>
+              <a href="/tags/GGUF/" rel="tag"><i class="fa fa-tag"></i> GGUF</a>
+              <a href="/tags/Gemma/" rel="tag"><i class="fa fa-tag"></i> Gemma</a>
           </div>
 
         
@@ -735,7 +736,7 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">458k</span>
+    <span title="站点总字数">464k</span>
   </span>
 </div>
 <div class="busuanzi-count">
