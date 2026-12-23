@@ -412,7 +412,7 @@
 <p>结果对比如下：</p>
 <div class="group-picture"><div class="group-picture-row"><div class="group-picture-column"><img src="chrome_gE8ujpiWpr.png" alt="" loading="lazy" /></div><div class="group-picture-column"><img src="chrome_j30VoY6c7v.png" alt="" loading="lazy" /></div></div></div>
 <p>这里我还遇到了跨域（CORS）的问题。我是使用 caddy 托管网站，需要设置一下：</p>
-<figure class="highlight coffeescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">wangjiezhe.com &#123;</span><br><span class="line">  ...</span><br><span class="line"></span><br><span class="line">  @cors &#123;</span><br><span class="line">    path <span class="regexp">/css/</span>*</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  header @cors Access-Control-Allow-Origin <span class="string">&quot;*&quot;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">wangjiezhe.<span class="property">com</span> &#123;</span><br><span class="line">  <span class="operator">...</span></span><br><span class="line"></span><br><span class="line">  <span class="meta">@cors</span> &#123;</span><br><span class="line">    path <span class="regexp">/css/</span><span class="operator">*</span></span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  header <span class="meta">@cors</span> <span class="type">Access</span><span class="operator">-</span><span class="type">Control</span><span class="operator">-</span><span class="type">Allow</span><span class="operator">-</span><span class="type">Origin</span> <span class="string">&quot;*&quot;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <hr />
 <p>附：上面用到的一些颜色：</p>
 <ul>
@@ -476,9 +476,9 @@
 </div>
 
           <div class="post-tags">
-              <a href="/tags/Blog/" rel="tag"><i class="fa fa-tag"></i> Blog</a>
               <a href="/tags/Hexo/" rel="tag"><i class="fa fa-tag"></i> Hexo</a>
               <a href="/tags/NexT/" rel="tag"><i class="fa fa-tag"></i> NexT</a>
+              <a href="/tags/Blog/" rel="tag"><i class="fa fa-tag"></i> Blog</a>
               <a href="/tags/%E6%B7%B1%E8%89%B2%E6%A8%A1%E5%BC%8F/" rel="tag"><i class="fa fa-tag"></i> 深色模式</a>
               <a href="/tags/Disqus/" rel="tag"><i class="fa fa-tag"></i> Disqus</a>
           </div>

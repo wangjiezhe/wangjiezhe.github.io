@@ -350,15 +350,15 @@ A(共享) --&gt; B(连接) --&gt; C(挂载) --&gt; |&amp;thinsp;使用&amp;thins
 <p>示例输出：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Connected:</span><br><span class="line">BUSID  VID:PID    DEVICE                                                        STATE</span><br><span class="line">2-3    0781:55ab  USB 大容量存储设备                                            Not shared</span><br></pre></td></tr></table></figure>
 <p>使用BUSID指定要共享的USB设备（需要管理员权限）：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo.exe usbipd.exe <span class="built_in">bind</span> --busid 2-3</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo.exe usbipd.exe <span class="built_in">bind</span> <span class="attr">--busid</span> 2-3</span><br></pre></td></tr></table></figure>
 <p>然后连接该设备：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">usbipd.exe attach --wsl --busid 2-3</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">usbipd.exe attach <span class="attr">--wsl</span> <span class="attr">--busid</span> 2-3</span><br></pre></td></tr></table></figure>
 <p>这时使用 <code>lsusb</code> 可以看到USB设备已经识别到了：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Bus 002 Device 003: ID 0781:55ab SanDisk Corp. Dual Drive</span><br></pre></td></tr></table></figure>
 <p>但是使用 <code>lsblk</code> 看不到该设备。原因是WSL的内核使用 <code>CONFIG_USB_STORAGE=m</code> 编译，需要手动加载对应的模块：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">modprobe usb-storage</span><br></pre></td></tr></table></figure>
 <p>这时再运行 <code>lsblk</code> 就能看到新的设备了：</p>
-<figure class="highlight tap"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sde      8:64  <span class="number"> 1 </span>114.6G <span class="number"> 0 </span>disk</span><br><span class="line">└─sde1   8:65  <span class="number"> 1 </span>114.6G <span class="number"> 0 </span>part</span><br></pre></td></tr></table></figure>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sde      <span class="number">8</span>:<span class="number">64</span>   <span class="number">1</span> <span class="number">114.6</span>G  <span class="number">0</span> disk</span><br><span class="line">└─sde1   <span class="number">8</span>:<span class="number">65</span>   <span class="number">1</span> <span class="number">114.6</span>G  <span class="number">0</span> part</span><br></pre></td></tr></table></figure>
 <h2 id="2-挂载USB设备"><a class="header-anchor" href="#2-挂载USB设备"></a>2. 挂载USB设备</h2>
 <p>如果U盘是FAT格式，这个时候就可以直接挂载了。</p>
 <p>但是由于我的U盘比较大，之前格式成了exFAT格式。而WSL的内核没有编译exFAT（以及NTFS）的支持，因此要挂载U盘的话，需要重新编译内核。</p>
@@ -374,24 +374,24 @@ A(共享) --&gt; B(连接) --&gt; C(挂载) --&gt; |&amp;thinsp;使用&amp;thins
 <p>生成新的<code>.config</code>文件。</p>
 </div>
 <p>然后编译内核：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">make -j$(<span class="built_in">nproc</span>)</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">make <span class="attr">-j</span>$(<span class="built_in">nproc</span>)</span><br></pre></td></tr></table></figure>
 <p>安装模块：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">make INSTALL_MOD_PATH=<span class="string">&quot;<span class="variable">$PWD</span>/modules&quot;</span> modules_install</span><br></pre></td></tr></table></figure>
 <p>最新的WSL使用vhdx挂载modules：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ./Microsoft/scripts/gen_modules_vhdx.sh <span class="string">&quot;<span class="variable">$PWD</span>/modules&quot;</span> $(make -s kernelrelease) modules.vhdx</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ./Microsoft/scripts/gen_modules_vhdx.sh <span class="string">&quot;<span class="variable">$PWD</span>/modules&quot;</span> $(make <span class="attr">-s</span> kernelrelease) modules.vhdx</span><br></pre></td></tr></table></figure>
 <p>然后把内核映像 <code>arch/x86/boot/bzImage</code> 和内核模块 <code>modules.vhdx</code> 放到Windows的硬盘上（我放在了 <code>D:\Temp</code>）。</p>
 <p>在 <code>.wslconfig</code> 中配置自定义内核：</p>
 <figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[wsl2]</span></span><br><span class="line"><span class="attr">kernel</span>=D:\\Temp\\bzImage</span><br><span class="line"><span class="attr">kernelModules</span>=D:\\Temp\\modules.vhdx</span><br></pre></td></tr></table></figure>
 <p>然后重启WSL即可。</p>
 <p>要挂载exFAT的U盘，还需要安装对应的软件：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">emerge --ask sys-fs/exfatprogs</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">emerge <span class="attr">--ask</span> sys-fs/exfatprogs</span><br></pre></td></tr></table></figure>
 <p>（如果是挂载NTFS格式的设备，需要则安装 <code>sys-fs/ntfs3g</code>。）</p>
 <p>加载所需的内核模块：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">modprobe usb-storage exfat</span><br></pre></td></tr></table></figure>
 <p>然后就可以正常挂载U盘了：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mount /dev/sde1 /media</span><br></pre></td></tr></table></figure>
 <p>使用完了之后断开连接并解除共享：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">usbipd.exe detach --busid 2-3</span><br><span class="line">sudo.exe usbipd.exe unbind --busid 2-3</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">usbipd.exe detach <span class="attr">--busid</span> 2-3</span><br><span class="line">sudo.exe usbipd.exe unbind <span class="attr">--busid</span> 2-3</span><br></pre></td></tr></table></figure>
 
     </div>
 

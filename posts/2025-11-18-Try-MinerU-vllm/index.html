@@ -415,17 +415,17 @@
 <h2 id="1-安装新版MinerU"><a class="header-anchor" href="#1-安装新版MinerU"></a>1. 安装新版MinerU</h2>
 <p>由于使用vLLM部署比pipeline模式的准确率高很多，加之8G显存够用了，因此我直接使用vLLM方式进行部署。</p>
 <p>安装也很简单：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">uv venv --seed --python python3.13</span><br><span class="line">uv pip install <span class="string">&quot;mineru[all]&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">uv venv <span class="attr">--seed</span> <span class="attr">--python</span> python3.13</span><br><span class="line">uv pip install <span class="string">&quot;mineru[all]&quot;</span></span><br></pre></td></tr></table></figure>
 <blockquote>
 <p>此时的MinerU版本是2.6.4</p>
 </blockquote>
 <p>接下来就可以使用了：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv run mineru -p input/test.pdf -o output -b vlm-vllm-engine</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv run mineru <span class="attr">-p</span> input/test.pdf <span class="attr">-o</span> output <span class="attr">-b</span> vlm-vllm-engine</span><br></pre></td></tr></table></figure>
 <p>进一步的配置选项可以参看<a target="_blank" rel="noopener external nofollow noreferrer" href="https://opendatalab.github.io/MinerU/zh/usage/advanced_cli_parameters/">官方选项</a>，默认配置对于我来说就可以使用了。</p>
 <p>这样临时使用一下还可以，但如果要大量文件需要识别，每次都会花大量时间在模型的加载上。这时可以使用server模式进行部署和调用。首先运行vllm-server：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv run mineru-vllm-server</span><br></pre></td></tr></table></figure>
 <p>然后在另一个终端里运行</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv run mineru -p input/test.pdf -o output -b vlm-http-client -u http://localhost:30000</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv run mineru <span class="attr">-p</span> input/test.pdf <span class="attr">-o</span> output <span class="attr">-b</span> vlm-http-client <span class="attr">-u</span> http://localhost:30000</span><br></pre></td></tr></table></figure>
 <p>即可。</p>
 <h2 id="2-和PaddleOCR-VL的对比"><a class="header-anchor" href="#2-和PaddleOCR-VL的对比"></a>2. 和PaddleOCR-VL的对比</h2>
 <p>在下面的对比图片中，左侧是MinerU的结果，右侧是PaddleOCR-VL的结果。</p>

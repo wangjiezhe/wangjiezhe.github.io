@@ -435,7 +435,7 @@
 <h2 id="9-Git"><a class="header-anchor" href="#9-Git"></a>9. Git</h2>
 <p>如果直接安装 Git For Windows 的话，就没有什么问题。<br />
 不过由于我安装了 MSYS2，因此就直接在 MSYS2 里面安装了，但这带来了一个奇怪的问题，那就是 git 的 ssh 协议无法使用。具体就是：如我运行</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh -T git@github.com</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh <span class="attr">-T</span> git@github.com</span><br></pre></td></tr></table></figure>
 <p>没有问题，会正常的返回</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Hi wangjiezhe! You&#x27;ve successfully authenticated, but GitHub does not provide shell access.</span><br></pre></td></tr></table></figure>
 <p>但是 <code>git pull</code> 和 <code>git push</code> 就是运行不成功，显示</p>
